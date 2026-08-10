@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Bestie! 🎉</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 15px;
+      color: #2d3436;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 35px 25px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      position: relative;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ff7675;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', cursive;
+      font-size: 2.2rem;
+      color: #d63031;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .photo-frame {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px auto;
+      border-radius: 50%;
+      background: #ffeaa7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3.5rem;
+      border: 4px solid #fdcb6e;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    p.wish-text {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #636e72;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .btn-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff7675, #e84393);
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 50px;
+      font-family: 'Fredoka', cursive;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(232, 67, 147, 0.4);
+      transition: all 0.2s ease;
+      width: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Floating balloons decoration */
+    .balloon {
+      position: absolute;
+      font-size: 1.8rem;
+      animation: float 4s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .b1 { top: -20px; left: -10px; animation-delay: 0s; }
+    .b2 { top: -20px; right: -10px; animation-delay: 1s; }
+
+    @keyframes float {
+      from { transform: translateY(0px) rotate(-5deg); }
+      to { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    /* Custom Alert Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 350px;
+      width: 100%;
+    }
+
+    .modal-content h3 {
+      font-family: 'Fredoka', cursive;
+      color: #e84393;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .close-btn {
+      margin-top: 15px;
+      background: #74b9ff;
+      box-shadow: 0 6px 15px rgba(116, 185, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <span class="balloon b1">🎈</span>
+    <span class="balloon b2">🎂</span>
+
+    <span class="badge">To MyDEAR VAISHUUU</span>
+    
+    <div class="photo-frame">
+      👑
+    </div>
+
+    <h1>Happy Birthday! 🎉</h1>
+
+    <p class="wish-text">
+      A very important day from my childhood friendship is your birthday, so lots of good wishes from me to you. We might not be very close friends, but I always wish that you stay happy
+    </p>
+
+    <div class="btn-container">
+      <button class="btn" onclick="fireConfetti()">Burst Celebration! 🥳</button>
+      <button class="btn" style="background: linear-gradient(135deg, #a29bfe, #6c5ce7); box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4);" onclick="openSecretNote()">Special Message 💌</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="secretModal">
+    <div class="modal-content">
+      <h3>Best Friend Promise 🤞</h3>
+      <p style="color: #636e72; line-height: 1.5;">No matter where life takes us, you will always be my #1! Enjoy your day to the fullest! 🍕🍰</p>
+      <button class="btn close-btn" onclick="closeSecretNote()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Trigger confetti on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      fireConfetti();
+    });
+
+    // Custom Confetti Function
+    function fireConfetti() {
+      // Side bursts
+      confetti({
+        particleCount: 80,
+        spread: 60,
+        origin: { y: 0.7 }
+      });
+
+      // Extra festive star explosion
+      setTimeout(() => {
+        confetti({
+          particleCount: 50,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 50,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+      }, 250);
+    }
+
+    // Modal logic
+    function openSecretNote() {
+      document.getElementById('secretModal').style.display = 'flex';
+      fireConfetti();
+    }
+
+    function closeSecretNote() {
+      document.getElementById('secretModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
